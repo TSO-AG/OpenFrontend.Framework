@@ -1,0 +1,29 @@
+// Focus visible
+//
+// A consistent keyboard focus indicator for all focusable elements without their own focus styles.
+// The selector has zero specificity, so any component (e.g. the Bootstrap ones using a box-shadow focus ring) can override it.
+
+:root {
+  // scss-docs-start focus-visible-css-vars
+  --#{$prefix}focus-visible-outline-width: #{$focus-visible-outline-width};
+  --#{$prefix}focus-visible-outline-style: #{$focus-visible-outline-style};
+  --#{$prefix}focus-visible-outline-color: #{$focus-visible-outline-color};
+  --#{$prefix}focus-visible-outline-offset: #{$focus-visible-outline-offset};
+  // scss-docs-end focus-visible-css-vars
+}
+
+:where(:focus-visible) {
+  outline: var(--#{$prefix}focus-visible-outline-width) var(--#{$prefix}focus-visible-outline-style) var(--#{$prefix}focus-visible-outline-color);
+  outline-offset: var(--#{$prefix}focus-visible-outline-offset);
+}
+
+// The stretched link itself is often empty (e.g. only visually hidden text), so draw the outline around
+// the pseudo-element covering the whole container instead. It is drawn inside, as the container often has overflow hidden.
+:where(.stretched-link:focus-visible) {
+  outline: 0;
+
+  &::#{$stretched-link-pseudo-element} {
+    outline: var(--#{$prefix}focus-visible-outline-width) var(--#{$prefix}focus-visible-outline-style) var(--#{$prefix}focus-visible-outline-color);
+    outline-offset: calc(var(--#{$prefix}focus-visible-outline-width) * -1);
+  }
+}

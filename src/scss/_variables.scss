@@ -28,6 +28,14 @@ $enable-print-styles: true !default;
 
 $prefix: bs- !default;
 
+// Focus visible
+// scss-docs-start focus-visible-variables
+$focus-visible-outline-width:   2px !default;
+$focus-visible-outline-style:   solid !default;
+$focus-visible-outline-color:   currentcolor !default;
+$focus-visible-outline-offset:  2px !default;
+// scss-docs-end focus-visible-variables
+
 // Responsive values
 $responsive-values: (
   section-margin: (
@@ -737,9 +745,9 @@ $page-nav-link-toggle-border-style:      null !default;
 $page-nav-link-toggle-icon-transition:   transform .3s ease-in-out !default;
 $page-nav-link-back-color:               var(--#{$prefix}link-color) !default;
 $page-nav-link-back-hover-color:         var(--#{$prefix}link-hover-color) !default;
-$page-nav-link-focus-outline-width:       2px !default;
-$page-nav-link-focus-outline-style:       solid !default;
-$page-nav-link-focus-outline-color:       currentcolor !default;
+$page-nav-link-focus-outline-width:       $focus-visible-outline-width !default;
+$page-nav-link-focus-outline-style:       $focus-visible-outline-style !default;
+$page-nav-link-focus-outline-color:       $focus-visible-outline-color !default;
 $page-nav-link-focus-outline-offset:      -2px !default;
 $page-nav-type-grid-column:              4 !default;
 $page-nav-type-grid-level-2-gap-x:       1em !default;

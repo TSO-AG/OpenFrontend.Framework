@@ -827,6 +827,7 @@ You can pass extra options as JSON value of the data attribute. Here is the list
 {{< bs-table "table" >}}
 | Option | Type | Default | Explanation |
 | --- | --- | --- | --- |
+| `a11y` | `object\|boolean` | `true` | Accessibility features (ARIA roles and labels, keyboard focusable pagination bullets). Set to `false` to disable or pass an object with [Swiper A11y parameters](https://swiperjs.com/swiper-api#accessibility-a11y), e.g. to translate the messages (`prevSlideMessage`, `nextSlideMessage`, `paginationBulletMessage`, …). |
 | `autoHeight` | `boolean` | `false` | If enabled, the slider will adapt its height to the height of the current slide. |
 | `autoplay` | `object\|boolean` | `undefined` | Object with autoplay parameters or boolean `true` to enable with default settings. |
 | `breakpoints` | `object` | `undefined` | Allows to set different parameter for different responsive breakpoints (screen sizes). Not all parameters can be changed in breakpoints, changing these properties will have an effect: `slidesPerView`,  `spaceBetween`. |

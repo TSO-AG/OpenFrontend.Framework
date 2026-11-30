@@ -1,9 +1,9 @@
 import BaseComponent from 'bootstrap/js/src/base-component'
 import Swiper from 'swiper'
-import { Autoplay, Navigation, Pagination, Thumbs, Keyboard } from 'swiper/modules'
+import { Autoplay, Navigation, Pagination, Thumbs, Keyboard, A11y } from 'swiper/modules'
 import {runWhenLaidOut} from '../helpers/run-laid-out';
 
-Swiper.use([Autoplay, Navigation, Pagination, Thumbs, Keyboard])
+Swiper.use([Autoplay, Navigation, Pagination, Thumbs, Keyboard, A11y])
 
 let cssRoot
 
@@ -35,6 +35,7 @@ const DefaultType = {
   futureSlidesVisible: 'boolean',
   thumbs: '(string|undefined)',
   keyboard: '(object|boolean|undefined)',
+  a11y: '(object|boolean)',
 }
 
 const Default = {
@@ -52,6 +53,7 @@ const Default = {
   keyboard: {
     enabled: true,
   },
+  a11y: true,
 }
 
 const BreakpointType = {
@@ -136,6 +138,8 @@ class Carousel extends BaseComponent {
     if (this._config.keyboard) {
       options.keyboard = (typeof this._config.keyboard === 'object') ? { enabled: true, ...this._config.keyboard } : true
     }
+
+    options.a11y = (typeof this._config.a11y === 'object') ? { enabled: true, ...this._config.a11y } : this._config.a11y
 
     // Determine whether to enable loop or not after we have all the options
     options.loop = this._getLoopSetting(options);

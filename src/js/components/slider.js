@@ -1,9 +1,9 @@
 import BaseComponent from 'bootstrap/js/src/base-component'
 import Swiper from 'swiper'
-import { Autoplay, Navigation, Pagination, Scrollbar, EffectFade, Keyboard } from 'swiper/modules'
+import { Autoplay, Navigation, Pagination, Scrollbar, EffectFade, Keyboard, A11y } from 'swiper/modules'
 import {runWhenLaidOut} from '../helpers/run-laid-out';
 
-Swiper.use([Navigation, Autoplay, Pagination, Scrollbar, EffectFade, Keyboard])
+Swiper.use([Navigation, Autoplay, Pagination, Scrollbar, EffectFade, Keyboard, A11y])
 
 /**
  * Constants
@@ -25,6 +25,7 @@ const DefaultType = {
   wheel: '(string|undefined)',
   wheelBreakpoint: 'string',
   keyboard: '(object|boolean|undefined)',
+  a11y: '(object|boolean)',
 }
 
 const Default = {
@@ -43,6 +44,7 @@ const Default = {
   keyboard: {
     enabled: true,
   },
+  a11y: true,
 }
 
 class Slider extends BaseComponent {
@@ -110,6 +112,8 @@ class Slider extends BaseComponent {
     if (this._config.keyboard) {
       options.keyboard = (typeof this._config.keyboard === 'object') ? { enabled: true, ...this._config.keyboard } : true
     }
+
+    options.a11y = (typeof this._config.a11y === 'object') ? { enabled: true, ...this._config.a11y } : this._config.a11y
 
     runWhenLaidOut(this._element, () => new Swiper(this._element, options));
   }

@@ -5,10 +5,16 @@ class LightboxRegistry {
   constructor() {
     this.configs = new Map()
     this.instances = new Map()
+    this.registeredElements = new WeakSet()
   }
 
   initializeLightboxes() {
     for (const [identifier, config] of this.configs.entries()) {
+      // Skip the lightboxes that have been already initialized
+      if (this.instances.has(identifier)) {
+        continue
+      }
+
       const items = []
 
       // Get the HTML elements and add them to items
@@ -110,6 +116,18 @@ class LightboxRegistry {
 const registry = new LightboxRegistry()
 
 export function initMultiple(els) {
+  // Skip the elements that have been already registered, e.g. when they are re-inserted into the DOM by another
+  // component (such as the looped carousel), so the lightboxes are not initialized and opened again
+  els = [...els].filter(el => {
+    if (registry.registeredElements.has(el)) {
+      return false
+    }
+
+    registry.registeredElements.add(el)
+
+    return true
+  })
+
   // First, register the configs
   for (const el of [...els].filter(el => el.hasAttribute('data-of-lightbox-config'))) {
     registry.registerFromConfigElement(el)

@@ -16,6 +16,7 @@ class ScrollShadow extends BaseComponent {
   constructor(element, config) {
     super(element, config)
 
+    this._listeners = new AbortController()
     this._userInteracted = false
 
     this._initShadow()
@@ -35,10 +36,15 @@ class ScrollShadow extends BaseComponent {
     return NAME
   }
 
+  dispose() {
+    this._listeners.abort()
+    super.dispose()
+  }
+
   // Private
   _initShadow() {
-    this._element.addEventListener('scroll', () => this._updateShadows())
-    window.addEventListener('resize', () => this._updateShadows())
+    this._element.addEventListener('scroll', () => this._updateShadows(), { signal: this._listeners.signal })
+    window.addEventListener('resize', () => this._updateShadows(), { signal: this._listeners.signal })
 
     this._updateShadows()
   }
@@ -53,16 +59,16 @@ class ScrollShadow extends BaseComponent {
         this._element.removeEventListener('mousedown', onUserInteraction)
       }
 
-      this._element.addEventListener('wheel', onUserInteraction)
-      this._element.addEventListener('touchstart', onUserInteraction)
-      this._element.addEventListener('keydown', onUserInteraction)
-      this._element.addEventListener('mousedown', onUserInteraction)
+      this._element.addEventListener('wheel', onUserInteraction, { signal: this._listeners.signal })
+      this._element.addEventListener('touchstart', onUserInteraction, { signal: this._listeners.signal })
+      this._element.addEventListener('keydown', onUserInteraction, { signal: this._listeners.signal })
+      this._element.addEventListener('mousedown', onUserInteraction, { signal: this._listeners.signal })
 
       this._element.addEventListener('scroll', () => {
         if (this._userInteracted) {
           this._element.classList.remove(CLASS_NAME_SCROLL_TO_END)
         }
-      })
+      }, { signal: this._listeners.signal })
     }
   }
 

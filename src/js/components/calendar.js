@@ -74,14 +74,26 @@ class Calendar extends BaseComponent {
     return NAME
   }
 
+  dispose() {
+    this._cancelLayout?.()
+    this._calendar?.destroy()
+    super.dispose()
+  }
+
   // Private
   async _initCalendar() {
     this._eventsCache = undefined
     this._eventsSlicedCache = new Map()
 
-    this._calendar = new FullCalendar(this._element, await this._getOptions())
+    const options = await this._getOptions()
 
-    runWhenLaidOut(this._element, () => {
+    if (!this._element) {
+      return
+    }
+
+    this._calendar = new FullCalendar(this._element, options)
+
+    this._cancelLayout = runWhenLaidOut(this._element, () => {
       this._calendar.render()
       this._element.dispatchEvent(new CustomEvent(EVENT_CALENDAR_INITIALIZED))
     });
@@ -216,10 +228,6 @@ class Calendar extends BaseComponent {
       currentLocale = currentLocale.substring(0, 2);
     }
 
-    if (currentLocale !== 'en' && LOCALES.hasOwnProperty(currentLocale)) {
-      options.locale = await LOCALES[currentLocale]();
-    }
-
     if (this._config.title) {
       options.titleFormat = () => this._config.title;
     }
@@ -351,6 +359,10 @@ class Calendar extends BaseComponent {
 
         options.validRange = this._getValidRange(events, options.initialDate);
       }
+    }
+
+    if (currentLocale !== 'en' && LOCALES.hasOwnProperty(currentLocale)) {
+      options.locale = await LOCALES[currentLocale]();
     }
 
     return options;

@@ -20,11 +20,12 @@ export function runWhenLaidOut(el, callback) {
     return;
   }
 
+  let timeout
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         // Fix Firefox bug, e.g. when element is inside a tab
-        setTimeout(() => callback(), 10)
+        timeout = setTimeout(callback, 10)
         observer.disconnect()
       }
     });
@@ -33,4 +34,9 @@ export function runWhenLaidOut(el, callback) {
   });
 
   observer.observe(el);
+
+  return () => {
+    observer.disconnect()
+    clearTimeout(timeout)
+  }
 }

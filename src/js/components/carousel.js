@@ -83,6 +83,7 @@ class Carousel extends BaseComponent {
 
   dispose() {
     this._cancelLayout?.()
+    this._swiper?.destroy()
     super.dispose()
   }
 
@@ -149,11 +150,11 @@ class Carousel extends BaseComponent {
     // Determine whether to enable loop or not after we have all the options
     options.loop = this._getLoopSetting(options);
 
-    const carousel = new Swiper(this._element, options);
+    this._swiper = new Swiper(this._element, options);
 
     // Ensure the carousel behaves correctly even when it is initially hidden and shown on demand (e.g. inside tabs)
     if (this._config.futureSlidesVisible) {
-      this._cancelLayout = runWhenLaidOut(this._element, () => carousel.update())
+      this._cancelLayout = runWhenLaidOut(this._element, () => this._swiper.update())
     }
   }
 

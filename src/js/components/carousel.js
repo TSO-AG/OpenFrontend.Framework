@@ -81,6 +81,11 @@ class Carousel extends BaseComponent {
     return NAME
   }
 
+  dispose() {
+    this._cancelLayout?.()
+    super.dispose()
+  }
+
   // Private
   _initCarousel() {
     const options = {
@@ -148,7 +153,7 @@ class Carousel extends BaseComponent {
 
     // Ensure the carousel behaves correctly even when it is initially hidden and shown on demand (e.g. inside tabs)
     if (this._config.futureSlidesVisible) {
-      runWhenLaidOut(this._element, () => carousel.update())
+      this._cancelLayout = runWhenLaidOut(this._element, () => carousel.update())
     }
   }
 

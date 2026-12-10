@@ -44,8 +44,9 @@ class Ticker extends BaseComponent {
     this._itemsElement.className = CLASS_NAME_ITEMS
     this._element.append(this._itemsElement)
 
+    this._listeners = new AbortController()
     this._initTicker()
-    window.addEventListener('resize', () => this._resizeTicker())
+    window.addEventListener('resize', () => this._resizeTicker(), { signal: this._listeners.signal })
   }
 
   // Getters
@@ -70,6 +71,14 @@ class Ticker extends BaseComponent {
     } else {
       this._showTicker()
     }
+  }
+
+  dispose() {
+    cancelAnimationFrame(this._animationFrameId)
+    this._listeners.abort()
+    this._itemsElement.remove()
+    this._element.classList.remove(CLASS_NAME_SHOW)
+    super.dispose()
   }
 
   // Private
@@ -203,10 +212,10 @@ class Ticker extends BaseComponent {
     if (this._config.pauseOnHover) {
       this._element.addEventListener('mouseenter', () => {
         this._paused = true
-      })
+      }, { signal: this._listeners.signal })
       this._element.addEventListener('mouseleave', () => {
         this._paused = false
-      })
+      }, { signal: this._listeners.signal })
     }
 
     this._scrollTicker()
